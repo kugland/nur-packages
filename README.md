@@ -19,12 +19,8 @@
   display them using rofi. **(Written by me)**
 - [neocities-deploy](./pkgs/neocities-deploy/): CLI tool for deploying your Neocities site.
   **(Written by me)**
-- [pd-else](./pkgs/pd-else/): EL Locus Solus' Externals for Pure Data.
 - [pd-midifile](./pkgs/pd-midifile/): Read and write MIDI files (.mid) with Pd.
 - [pd-vstplugin](./pkgs/pd-vstplugin/): Pd external to load VST2 and VST3 plugins.
-- [puredata](./pkgs/puredata/): Real-time graphical programming environment for audio, video and
-  graphical processing. Also provides `puredata-with-plugins`, a function that wraps Pd with a
-  list of plugins (e.g. `puredata-with-plugins [ pd-else pd-midifile ]`).
 - [pysubs2](./pkgs/pysubs2/): A Python library for editing subtitle files.
 
 # Modules
