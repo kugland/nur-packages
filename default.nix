@@ -10,7 +10,6 @@ rec {
   ffsubsync = pkgs.callPackage ./pkgs/ffsubsync { inherit auditok pysubs2; };
   musescore = pkgs.callPackage ./pkgs/musescore { };
   my-bookmarks-pl = pkgs.callPackage ./pkgs/my-bookmarks-pl { };
-  neocities-deploy = pkgs.callPackage ./pkgs/neocities-deploy { };
   pd-midifile = pkgs.callPackage ./pkgs/pd-midifile { };
   pd-vstplugin = pkgs.callPackage ./pkgs/pd-vstplugin { };
   pysubs2 = pkgs.callPackage ./pkgs/pysubs2 { };

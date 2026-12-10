@@ -17,8 +17,9 @@
   playing and printing sheet music (packaged from the upstream AppImage).
 - [my-bookmarks-pl](./pkgs/my-bookmarks-pl/): Simple script to manage bookmarks in a text file and
   display them using rofi. **(Written by me)**
-- [neocities-deploy](./pkgs/neocities-deploy/): CLI tool for deploying your Neocities site.
-  **(Written by me)**
+- [neocities-deploy](https://github.com/kugland/neocities-deploy): CLI tool for deploying your
+  Neocities site. **(Written by me)** Re-exported from its own flake, so it's only available as a
+  flake output (`packages.<system>.neocities-deploy`), not through NUR.
 - [pd-midifile](./pkgs/pd-midifile/): Read and write MIDI files (.mid) with Pd.
 - [pd-vstplugin](./pkgs/pd-vstplugin/): Pd external to load VST2 and VST3 plugins.
 - [pysubs2](./pkgs/pysubs2/): A Python library for editing subtitle files.
