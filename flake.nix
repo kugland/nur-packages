@@ -5,9 +5,11 @@
   inputs.flake-parts.url = "github:hercules-ci/flake-parts";
   inputs.neocities-deploy = {
     url = "github:kugland/neocities-deploy";
-    inputs.nixpkgs.follows = "nixpkgs";
-    inputs.flake-parts.follows = "flake-parts";
-    inputs.devshell.inputs.nixpkgs.follows = "nixpkgs";
+    flake = false;
+  };
+  inputs.rpl = {
+    url = "github:kugland/rpl";
+    flake = false;
   };
 
   outputs =
@@ -35,12 +37,12 @@
           ...
         }:
         {
-          packages =
-            lib.filterAttrs (_: lib.isDerivation) (import ./. { inherit pkgs system; })
-            # Re-exported from its own flake (flake output only, not on NUR).
-            // lib.optionalAttrs (inputs.neocities-deploy.packages ? ${system}) {
-              inherit (inputs.neocities-deploy.packages.${system}) neocities-deploy;
-            };
+          packages = lib.filterAttrs (_: lib.isDerivation) (
+            import ./. {
+              inherit pkgs system;
+              srcs = { inherit (inputs) neocities-deploy rpl; };
+            }
+          );
         };
     };
 }

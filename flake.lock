@@ -1,39 +1,5 @@
 {
   "nodes": {
-    "devshell": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791918082,
-        "narHash": "sha256-oN9JrhRfHa7MUTdUq+11dHn7u0Z4WfEA4mhzBq0/zoQ=",
-        "owner": "numtide",
-        "repo": "devshell",
-        "rev": "9e29c63dde99a2d80c94b3d024c9768c01544558",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "devshell",
-        "type": "github"
-      }
-    },
-    "flake-compat": {
-      "locked": {
-        "lastModified": 1733328505,
-        "narHash": "sha256-NeCCThCEP3eCl2l/+27kNNK7QrwZB1IJCrXfrbv5oqU=",
-        "rev": "ff81ac966bb2cae68946d5ed5fc4994f96d0ffec",
-        "revCount": 69,
-        "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/edolstra/flake-compat/1.1.0/01948eb7-9cba-704f-bbf3-3fa956735b52/source.tar.gz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://flakehub.com/f/edolstra/flake-compat/1.tar.gz"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -53,22 +19,13 @@
       }
     },
     "neocities-deploy": {
-      "inputs": {
-        "devshell": "devshell",
-        "flake-compat": "flake-compat",
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+      "flake": false,
       "locked": {
-        "lastModified": 1796781442,
-        "narHash": "sha256-PvIwSlWF3j8PGq2inriXAkjr8L22/CQj/90AoUPPWA4=",
+        "lastModified": 1796909603,
+        "narHash": "sha256-SyDjnUQryxiUfMqmV7iS6pOtzzb36lKDbeZC7ZtIqRE=",
         "owner": "kugland",
         "repo": "neocities-deploy",
-        "rev": "bc8651d7afa3742ce043fcb840c11bba559a476d",
+        "rev": "1b3656eb3bf6fb1a863f3926f604acb5896035b6",
         "type": "github"
       },
       "original": {
@@ -112,7 +69,24 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "neocities-deploy": "neocities-deploy",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "rpl": "rpl"
+      }
+    },
+    "rpl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796450651,
+        "narHash": "sha256-MeRooRZPppzBGKRxnsuuCESqhL017WX6uMkeOtTJk5E=",
+        "owner": "kugland",
+        "repo": "rpl",
+        "rev": "988da8591946ca4d59739435f519bb30210dc7f2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kugland",
+        "repo": "rpl",
+        "type": "github"
       }
     }
   },
