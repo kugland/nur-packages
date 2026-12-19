@@ -2,21 +2,20 @@
 
 Options: `networking.upnp`
 
-Forwards TCP and UDP ports on your router via UPnP, using `upnpc` from `miniupnpc`.
+Forwards TCP and UDP ports on your router via UPnP, using `upnpc` from `miniupnpc`, and lets
+UPnP discovery replies through an nftables firewall so other programs can use UPnP too.
 
 ## Options
 
 | Option                   | Default                                | Description                          |
 | ------------------------ | -------------------------------------- | ------------------------------------ |
-| `enable`                 | `true`                                 | Not used by the module at the moment; `forward.enable` controls everything. |
-| `forward.enable`         | `true` if there are interfaces and ports | Turn on port forwarding.           |
-| `forward.ifaces`         | `[ config.hostConfig.primaryNetIface ]` | Interfaces to forward ports on.     |
+| `enable`                 | `true`                                 | Master switch: when `false`, the module does nothing. |
+| `nftables.enable`        | `true` if `enable` and `networking.nftables.enable` are set | Add the nftables rules for SSDP replies, see below. |
+| `forward.enable`         | `true` if `enable` is set and there are interfaces and ports | Turn on port forwarding. |
+| `forward.ifaces`         | `[ ]`                                  | Interfaces to forward ports on.      |
 | `forward.tcpPorts`       | `[ ]`                                  | TCP ports to forward.                |
 | `forward.udpPorts`       | `[ ]`                                  | UDP ports to forward.                |
 | `forward.updateInterval` | `"15m"`                                | How often to refresh the mappings.   |
-
-The default of `forward.ifaces` reads `config.hostConfig`, which is defined in my own
-configuration. If you use this module, set it yourself.
 
 ## What it does
 
@@ -27,10 +26,12 @@ configuration. If you use this module, set it yourself.
 - Adds a timer, `upnpc@<iface>.timer`, for each interface. It runs the service 1 minute after
   boot and then every `updateInterval`.
 - Warns if forwarding is enabled with no ports or no interfaces.
-- If `networking.nftables.enable` is set, adds rules to the `inet nixos-fw` table that let the
-  router’s replies to SSDP discovery through the firewall. Each source port used for a discovery
-  request to `239.255.255.250:1900` is remembered for 5 seconds, and UDP packets to that port are
-  accepted. With the iptables-based firewall you have to allow these replies yourself.
+- If `nftables.enable` is set, adds rules to the `inet nixos-fw` table that let the router’s
+  replies to SSDP discovery through the firewall, whichever program sent the request, so it
+  doesn’t depend on `forward.enable`. Each source port used for a discovery request to
+  `239.255.255.250:1900` is remembered for 5 seconds, and UDP packets to that port are
+  accepted. This requires `networking.nftables.enable`; with the iptables-based firewall, or if
+  you turn this option off, you have to allow these replies yourself.
 
 ## Usage
 
