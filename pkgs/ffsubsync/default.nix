@@ -1,6 +1,7 @@
 {
   lib,
   python3Packages,
+  ffmpeg-headless,
   auditok,
   pysubs2,
   withSilero ? true,
@@ -43,7 +44,7 @@ python3Packages.buildPythonPackage rec {
       chardet
       charset-normalizer
       faust-cchardet
-      ffmpeg-python
+      (ffmpeg-python.override { ffmpeg = ffmpeg-headless; })
       numpy
       rich
       srt
@@ -52,7 +53,11 @@ python3Packages.buildPythonPackage rec {
       webrtcvad
     ])
     ++ [
-      auditok
+      (auditok.override {
+        ffmpeg = ffmpeg-headless;
+        withMicrophone = false;
+        withPlot = false;
+      })
       pysubs2
     ]
     # Needed for --vad silero and fused; torch adds about 2 GiB to the closure.
@@ -63,6 +68,14 @@ python3Packages.buildPythonPackage rec {
         torch
       ]
     );
+  # ffsubsync runs ffmpeg/ffprobe from PATH. Fall back to the headless build
+  # so a user's own ffmpeg (e.g. one built with whisper) still takes priority.
+  makeWrapperArgs = [
+    "--suffix"
+    "PATH"
+    ":"
+    "${lib.getBin ffmpeg-headless}/bin"
+  ];
   meta = with lib; {
     description = "Automagically synchronize subtitles with video";
     homepage = "https://github.com/smacke/ffsubsync";
