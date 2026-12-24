@@ -29,9 +29,10 @@ done
 
 # Stop an earlier instance, so that running this again starts afresh.
 dhcpcd -x >/dev/null 2>&1
-# Without --noipv4ll a made-up 169.254 address would count as success.
+# Without --noipv4ll a made-up 169.254 address would count as success. Without
+# --manager, dhcpcd -x does not find an instance that has a single interface.
 # shellcheck disable=SC2086
-dhcpcd --quiet --noipv4ll --waitip=4 --timeout 15 $connected
+dhcpcd --manager --quiet --noipv4ll --waitip=4 --timeout 15 $connected
 
 # dhcpcd exits with 0 even if it timed out, so look for an address.
 addresses=$(ip -4 addr show scope global)
