@@ -65,8 +65,9 @@ Here `inputs.kugland` is this repository added as a flake input
   tmpfs, bind mounts, swap files, and filesystems without a driver in the image. The rebuild warns,
   with the reason, if that affects `/`, `/nix`, a LUKS volume, or any other disk that should be in
   the tables. For `/`, the warning also says whether mounting by hand works instead. It cannot tell
-  if a filesystem given by UUID is on LVM or RAID. Setting `crypttab` or `fstab` replaces the
-  generated text and turns its warnings off.
+  if a filesystem given by UUID is on LVM or RAID. LVM volumes can still be activated by hand, with
+  `vgchange -ay`. Setting `crypttab` or `fstab` replaces the generated text and turns its warnings
+  off.
 - **Package source**: Alpine deletes superseded packages from its mirrors but keeps the release
   ISOs, so packages come from the Extended ISO. `apks.nix` is a fixed-output derivation, and the
   system closure keeps its output (about 260 MB, see `keepPackages`), so updating nixpkgs does not
