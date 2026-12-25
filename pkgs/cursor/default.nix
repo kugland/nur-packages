@@ -25,6 +25,8 @@ let
 in
 appimageTools.wrapType2 {
   inherit pname version src;
+  # For the native-keymap module, which detects the keyboard layout.
+  extraPkgs = pkgs: [ pkgs.libxkbfile ];
   extraInstallCommands = ''
     mkdir -p $out/share/icons
     (
