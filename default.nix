@@ -3,6 +3,7 @@
   ...
 }:
 rec {
+  adobe-font-folio = pkgs.callPackage ./pkgs/adobe-font-folio { };
   auditok = pkgs.callPackage ./pkgs/auditok { };
   bip39 = pkgs.callPackage ./pkgs/bip39 { };
   bop = pkgs.callPackage ./pkgs/bop { };
