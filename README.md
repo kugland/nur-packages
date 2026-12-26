@@ -9,6 +9,8 @@
 
 - [adobe-font-folio](./pkgs/adobe-font-folio/): Adobe Font Folio 11, a collection of OpenType fonts
   (unfree; needs your own copy).
+- [apple-fonts](./pkgs/apple-fonts/): Apple's San Francisco and New York font families, downloaded
+  from Apple (unfree).
 - [auditok](./pkgs/auditok/): An audio/acoustic activity detection and audio segmentation tool.
 - [bip39](./pkgs/bip39/): Generate BIP-0039 mnemonic phrases. **(Written by me)**
 - [bop](./pkgs/bop/): Friendly modules for Pure Data vanilla, suited to embedded, distributed and
