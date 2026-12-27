@@ -7,6 +7,7 @@
       bindMounts = ./bind-mounts;
       google-authenticator-singlesecret = ./google-authenticator-singlesecret;
       issue = ./issue;
+      locale-en-xx = ./locale-en-xx;
       upnp = ./upnp;
     };
   };
