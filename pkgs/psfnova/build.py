@@ -37,12 +37,11 @@ argv = ["-s", SIZES[args.size], "-o", args.output, "-b", flavor["base_charset"]]
 for charset in flavor.get("additional_charsets", []) + args.charsets:
     argv += ["-a", charset]
 
-# All in one -g: if it is repeated, only the last one counts.
-glyphs = flavor.get("additional_glyphs", []) + [
-    c for text in args.characters for c in codepoints(text)
-]
-if glyphs:
-    argv += ["-g", *glyphs]
+for glyph in flavor.get("additional_glyphs", []):
+    argv += ["-g", glyph]
+for text in args.characters:
+    for codepoint in codepoints(text):
+        argv += ["-g", codepoint]
 
 sys.argv = ["build_font", *argv]
 try:

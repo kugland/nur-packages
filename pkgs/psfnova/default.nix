@@ -7,13 +7,13 @@
 # All presets in both sizes. See font.nix for fonts with other characters.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "psfnova";
-  version = "0-unstable-2026-11-18";
+  version = "0-unstable-2026-12-30";
 
   src = fetchFromGitHub {
     owner = "kugland";
     repo = "psfnova";
-    rev = "b4785ac88bf42fbd13a908786ee729dd535ca845";
-    hash = "sha256-daASJUal9Cnyvlm+9KPmR4ZI6Qr/flhEeLjLmMEdkuE=";
+    rev = "1f078af05cabe5247650a0d613e28b3275f1a8b9";
+    hash = "sha256-RmyaJk8cJgvZ5q1J1zdEAcIiyvRB8Nq37LsOUt+5Ybs=";
   };
 
   nativeBuildInputs = [ finalAttrs.passthru.python ];
