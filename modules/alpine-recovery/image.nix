@@ -1,4 +1,4 @@
-# The image for this host, built from the settings in the other files.
+# The image for this host, with its boot entry and general settings.
 {
   config,
   lib,

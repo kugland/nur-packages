@@ -154,7 +154,8 @@ native resolution, add `amdgpu` to `extraKernelModules` and the files for the ca
   program of the same name from Alpine, including a BusyBox applet, is used instead.
 - **Add a driver**: add the module to `modules` in `rootfs.nix`; its dependencies follow
   automatically. Only listed modules exist in the image. Add it to `files/modules-load` too if it
-  has to be loaded at boot instead of on demand. A filesystem also goes in `fsTypes` in `disks.nix`.
+  has to be loaded at boot instead of on demand. A filesystem also goes in `fsTypes` in
+  `pkgs/alpine-recovery/disks.nix`.
 - **Add a helper command**: put the script in `files/`, install it in the `initrd` derivation in
   `default.nix`, and describe it in the help text in `files/help`. Hosts that set `helpText` do not
   get the new text, unless they add to the default.
