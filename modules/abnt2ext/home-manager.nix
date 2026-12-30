@@ -16,6 +16,7 @@ let
   xkbOptionsString = lib.concatStringsSep "," xkbOptions;
 
   hyprlandInputPath = lib.optional (hyprland.configType == "lua") "config" ++ [ "input" ];
+  hyprlandKbFile = hyprlandInputPath ++ [ "kb_file" ];
 
   # The input blocks that apply to all keyboards and have a keymap file.
   swayFileInputs = lib.filter (name: (sway.config.input.${name} or { }) ? xkb_file) (
@@ -24,11 +25,6 @@ let
       "type:keyboard"
     ]
   );
-
-  mkLeftoverWarning = option: ''
-    `${option}` is set, so the compositor ignores the layout and options from
-    `i18n.abnt2ext`. Remove it to use them.
-  '';
 in
 {
   options.i18n.abnt2ext = {
@@ -154,26 +150,18 @@ in
     };
 
     warnings =
-      lib.optional
-        (cfg.hyprland.enable && lib.hasAttrByPath (hyprlandInputPath ++ [ "kb_file" ]) hyprland.settings)
+      map
+        (option: ''
+          `${option}` is set, so the compositor ignores the layout and options from
+          `i18n.abnt2ext`. Remove it to use them.
+        '')
         (
-          mkLeftoverWarning (
-            lib.showOption (
-              [
-                "wayland"
-                "windowManager"
-                "hyprland"
-                "settings"
-              ]
-              ++ hyprlandInputPath
-              ++ [ "kb_file" ]
-            )
+          lib.optional (
+            cfg.hyprland.enable && lib.hasAttrByPath hyprlandKbFile hyprland.settings
+          ) "wayland.windowManager.hyprland.settings.${lib.showOption hyprlandKbFile}"
+          ++ lib.optionals cfg.sway.enable (
+            map (name: ''wayland.windowManager.sway.config.input."${name}".xkb_file'') swayFileInputs
           )
-        )
-      ++ lib.optionals cfg.sway.enable (
-        map (
-          name: mkLeftoverWarning ''wayland.windowManager.sway.config.input."${name}".xkb_file''
-        ) swayFileInputs
-      );
+        );
   };
 }
