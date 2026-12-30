@@ -135,6 +135,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Bitmap font for the Linux console";
     homepage = "https://github.com/kugland/psfnova";
+    license = lib.licenses.gpl2Plus;
     maintainers = [ lib.maintainers.kugland ];
     platforms = lib.platforms.linux;
   };
