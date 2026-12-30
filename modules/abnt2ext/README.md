@@ -63,6 +63,9 @@ the options.
 Home Manager's check of the Sway configuration does not find custom layouts, so `sway.enable` turns
 off `wayland.windowManager.sway.checkConfig` by default.
 
+If you write Hyprland's `settings.input` or, for Lua, `settings.config` as a list, set
+`hyprland.enable = false` and add the layout yourself.
+
 Home Manager cannot tell whether you use KDE Plasma, so `kde.enable` is off by default:
 
 ```nix
@@ -74,14 +77,14 @@ Home Manager cannot tell whether you use KDE Plasma, so `kde.enable` is off by d
 }
 ```
 
-It sets the layout and the XKB options in `~/.config/kxkbrc`, through `qt.kde.settings`, and replaces
-the ones chosen in System Settings at each activation. Remove `LayoutList`, `VariantList` and
-`Options` of `kxkbrc` from your own `qt.kde.settings`: they take precedence. Plasma reads the
-changes at the next login. If you turn `kde.enable` off, the settings stay in the file; choose
-another layout in System Settings.
+It sets the layout and the XKB options in `~/.config/kxkbrc`, through `qt.kde.settings`, and
+replaces the ones chosen in System Settings at each activation. Remove `LayoutList`, `VariantList`
+and `Options` of `kxkbrc` from your own `qt.kde.settings`: they take precedence. Plasma reads the
+changes at the next login.
 
-If you write Hyprland's `settings.input` or, for Lua, `settings.config` as a list, set
-`hyprland.enable = false` and add the layout yourself.
+If you turn `kde.enable` off, the settings stay in the file, so choose another layout in System
+Settings. Do this before you turn `enable` off or remove the module: if Plasma does not find the
+layout, it uses its default one, usually US.
 
 ## Complete keymap file
 
