@@ -2,6 +2,7 @@
   imports = [ inputs.flake-parts.flakeModules.modules ];
   flake.modules = {
     nixos = {
+      abnt2ext = ./abnt2ext;
       adblock = ./adblock;
       autossh-tunnels = ./autossh-tunnels;
       bindMounts = ./bind-mounts;
@@ -9,6 +10,9 @@
       issue = ./issue;
       locale-en-xx = ./locale-en-xx;
       upnp = ./upnp;
+    };
+    homeManager = {
+      abnt2ext = ./abnt2ext/home-manager.nix;
     };
   };
 }

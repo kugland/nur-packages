@@ -3,6 +3,8 @@
   ...
 }:
 rec {
+  abnt2ext = pkgs.callPackage ./pkgs/abnt2ext { };
+  abnt2ext-keymap = pkgs.callPackage ./pkgs/abnt2ext/keymap.nix { inherit abnt2ext; };
   adobe-font-folio = pkgs.callPackage ./pkgs/adobe-font-folio { };
   apple-fonts = pkgs.callPackage ./pkgs/apple-fonts { };
   aptos-fonts = pkgs.callPackage ./pkgs/aptos-fonts { };

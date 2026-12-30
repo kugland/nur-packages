@@ -8,6 +8,8 @@
       ...
     }:
     {
-      checks = lib.optionalAttrs (system == "x86_64-linux") { };
+      checks = lib.optionalAttrs (system == "x86_64-linux") (
+        import ../modules/abnt2ext/tests { inherit pkgs; }
+      );
     };
 }
