@@ -312,6 +312,25 @@ let
         hyprland = true;
       };
     };
+
+    # In Lua, the input settings are under config.
+    testLeftoverFileLua = {
+      expr =
+        let
+          inherit
+            (eval {
+              wayland.windowManager.hyprland = {
+                enable = true;
+                configType = "lua";
+                settings.config.input.kb_file = "/old.xkb";
+              };
+            })
+            warnings
+            ;
+        in
+        map (lib.hasInfix "wayland.windowManager.hyprland.settings.config.input.kb_file") warnings;
+      expected = [ true ];
+    };
   };
 in
 pkgs.runCommand "abnt2ext-home-manager-module-tests" { } (
