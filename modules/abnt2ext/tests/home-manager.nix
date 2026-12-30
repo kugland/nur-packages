@@ -17,6 +17,7 @@ let
       default = [ ];
     };
     xdg.configFile = settingsOption;
+    qt.kde.settings = settingsOption;
     wayland.windowManager = {
       hyprland = {
         enable = lib.mkEnableOption "Hyprland";
@@ -63,6 +64,7 @@ let
 
   sway = cfg: (eval cfg).wayland.windowManager.sway.extraConfigEarly;
   hyprland = cfg: (eval cfg).wayland.windowManager.hyprland.settings;
+  kde = cfg: (eval cfg).qt.kde.settings;
 
   failures = lib.runTests {
     testNoCompositor = {
@@ -226,6 +228,59 @@ let
         kb_layout = "abnt2ext";
         kb_options = "caps:ctrl_modifier";
       };
+    };
+
+    testKdeOffByDefault = {
+      expr = kde { };
+      expected = { };
+    };
+
+    testKdeDisabled = {
+      expr = kde {
+        i18n.abnt2ext.enable = lib.mkForce false;
+        i18n.abnt2ext.kde.enable = true;
+      };
+      expected = { };
+    };
+
+    # null deletes what an earlier configuration left in the file.
+    testKde = {
+      expr = kde { i18n.abnt2ext.kde.enable = true; };
+      expected.kxkbrc.Layout = {
+        LayoutList = "abnt2ext";
+        VariantList = null;
+        Options = null;
+        ResetOldOptions = true;
+        Use = true;
+      };
+    };
+
+    testKdeOptions = {
+      expr =
+        let
+          layout =
+            (kde {
+              i18n.abnt2ext.kde.enable = true;
+              i18n.abnt2ext.capsLockAsControl = true;
+              i18n.abnt2ext.xkbOptions = [ "compose:menu" ];
+            }).kxkbrc.Layout;
+        in
+        {
+          inherit (layout) Options ResetOldOptions;
+        };
+      expected = {
+        Options = "caps:ctrl_modifier,compose:menu";
+        ResetOldOptions = true;
+      };
+    };
+
+    testKdeExplicit = {
+      expr =
+        (kde {
+          i18n.abnt2ext.kde.enable = true;
+          qt.kde.settings.kxkbrc.Layout.LayoutList = "br";
+        }).kxkbrc.Layout.LayoutList;
+      expected = "br";
     };
 
     testLeftoverFile = {

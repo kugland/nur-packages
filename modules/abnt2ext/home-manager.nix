@@ -1,4 +1,4 @@
-# ABNT2 Extended keyboard layout for Wayland compositors.
+# ABNT2 Extended keyboard layout for Wayland compositors, including KDE Plasma.
 {
   pkgs,
   lib,
@@ -83,6 +83,19 @@ in
       '';
     };
 
+    kde.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether to use ABNT2 Extended in KDE Plasma. Explicit settings in
+        {option}`qt.kde.settings` take precedence.
+
+        This changes {file}`kxkbrc` in {option}`xdg.configHome`. Plasma reads
+        the changes at the next login. The settings stay in the file after this
+        option is disabled.
+      '';
+    };
+
     keymap = lib.mkOption {
       type = lib.types.package;
       readOnly = true;
@@ -97,6 +110,20 @@ in
 
   config = lib.mkIf cfg.enable {
     xdg.configFile."xkb/symbols/abnt2ext".source = "${abnt2ext}/share/X11/xkb/symbols/abnt2ext";
+
+    # null deletes the key: activation changes the file in place, so values from
+    # System Settings or an earlier configuration would stay. A variant of
+    # another layout would keep this one from loading.
+    qt.kde.settings = lib.mkIf cfg.kde.enable {
+      kxkbrc.Layout = lib.mapAttrs (_: lib.mkDefault) {
+        LayoutList = "abnt2ext";
+        VariantList = null;
+        Options = if xkbOptions == [ ] then null else xkbOptionsString;
+        # Without it, KWin ignores Options.
+        ResetOldOptions = true;
+        Use = true;
+      };
+    };
 
     wayland.windowManager = {
       hyprland.settings = lib.mkIf cfg.hyprland.enable (
