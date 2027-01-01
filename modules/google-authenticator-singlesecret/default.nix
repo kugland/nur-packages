@@ -6,7 +6,6 @@
 }:
 let
   cfg = config.security.google-authenticator-singlesecret;
-  escapeCLang = str: lib.strings.escapeC [ ''"'' ''\'' "\n" "\t" "\r" ] str;
   setupScript = pkgs.writeShellApplication {
     name = "setup-google-authenticator-singlesecret.sh";
     runtimeInputs = with pkgs; [
@@ -59,27 +58,26 @@ in
         description = "Echo the code when typing it";
       };
     };
+
+    # Merged with the option in nixpkgs, to reach every service that uses the module.
+    security.pam.services = lib.mkOption {
+      type = lib.types.attrsOf (
+        lib.types.submodule (
+          { config, ... }:
+          {
+            config = lib.mkIf (cfg.enable && config.googleAuthenticator.enable) {
+              rules.auth.google_authenticator.settings = {
+                inherit (cfg) user;
+                secret = "${cfg.secret-dir}/secret";
+                echo_verification_code = cfg.echo;
+              };
+            };
+          }
+        )
+      );
+    };
   };
   config = lib.mkIf cfg.enable {
-    nixpkgs.overlays = [
-      (_final: prev: {
-        google-authenticator = prev.google-authenticator.overrideAttrs (_attrs: {
-          patches = [ ./singlesecret.patch ];
-          preBuild =
-            let
-              user = escapeCLang cfg.user;
-              secret = escapeCLang (cfg.secret-dir + "/secret");
-              echo = if cfg.echo then "1" else "0";
-            in
-            ''
-              sed -i -e 's|@TOTP_AUTH_USER@|"${user}"|' \
-                     -e 's|@TOTP_AUTH_SECRET@|"${secret}"|' \
-                     -e 's|@TOTP_AUTH_ECHO@|${echo}|' \
-                     src/pam_google_authenticator.c
-            '';
-        });
-      })
-    ];
     users = {
       users.${cfg.user} = {
         isSystemUser = true;
