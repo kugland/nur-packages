@@ -12,6 +12,8 @@
   [module](./modules/abnt2ext/) of the same name. **(Written by me)**
 - [adobe-font-folio](./pkgs/adobe-font-folio/): Adobe Font Folio 11, a collection of OpenType fonts
   (unfree; needs your own copy).
+- [alpine-recovery](./pkgs/alpine-recovery/): Alpine recovery system in a unified kernel image. See
+  the [module](./modules/alpine-recovery/) of the same name.
 - [apple-fonts](./pkgs/apple-fonts/): Apple's San Francisco and New York font families, downloaded
   from Apple (unfree).
 - [aptos-fonts](./pkgs/aptos-fonts/): Microsoft's Aptos font family, the default in Microsoft Office
@@ -52,6 +54,9 @@ Each module's directory has a README with its options and more details.
 - [adblock](./modules/adblock/) (`networking.adblock`): Blocks ads and other unwanted hosts using
   [StevenBlack's hosts](https://github.com/StevenBlack/hosts) lists, in `/etc/hosts` and/or
   `unbound`.
+- [alpineRecovery](./modules/alpine-recovery/) (`boot.alpineRecovery`): Keeps an Alpine recovery
+  image on the ESP, next to the generations of lanzaboote or systemd-boot. It can unlock, mount and
+  enter the host's NixOS.
 - [autossh-tunnels](./modules/autossh-tunnels/) (`services.autosshTunnels`): Keeps SSH port
   forwards alive with `autossh`, in sandboxed systemd services.
 - [bindMounts](./modules/bind-mounts/) (`systemd.bindMounts`): Declares bind mounts as systemd
