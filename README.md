@@ -2,8 +2,8 @@
 
 **My personal [NUR](https://github.com/nix-community/NUR) repository**
 
-![Build and populate cache](https://github.com/kugland/nur-packages/workflows/Build%20and%20populate%20cache/badge.svg)
-[![Cachix Cache](https://img.shields.io/badge/cachix-kugland-blue.svg)](https://kugland.cachix.org)
+![Build and populate cache][build-badge]
+[![Cachix Cache][cachix-badge]][cachix]
 
 # Packages
 
@@ -103,3 +103,8 @@ _Sorry, no overlays yet._
 All the Nix expressions in this repository are licensed under the
 [MIT license](./LICENSE). The packages themselves are licensed under the
 licenses specified by their respective authors.
+
+[build-badge]:
+  https://github.com/kugland/nur-packages/workflows/Build%20and%20populate%20cache/badge.svg
+[cachix-badge]: https://img.shields.io/badge/cachix-kugland-blue.svg
+[cachix]: https://kugland.cachix.org
