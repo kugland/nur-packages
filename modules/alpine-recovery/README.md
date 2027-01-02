@@ -48,9 +48,10 @@ is signed with lanzaboote's keys, and ignores unsigned files on the ESP. With
 plain systemd-boot, it is not signed.
 
 The image knows the host's LUKS volumes, filesystems and swap from its NixOS
-configuration. It cannot use LVM, RAID, ZFS, tmpfs, bind mounts, swap files,
-disks given by `/dev/disk/by-id` or `by-path`, or filesystems that it has no
-driver for. The rebuild warns about these, but can miss RAID and LVM.
+configuration. It cannot use LVM, RAID (except btrfs's own), ZFS, tmpfs, bind
+mounts, swap files, disks given by `/dev/disk/by-id` or `by-path`, or
+filesystems that it has no driver for. The rebuild warns about these, but can
+miss RAID and LVM.
 
 ## Commands in the image
 
