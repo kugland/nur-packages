@@ -47,6 +47,7 @@
             cd "$(${lib.getExe pkgs.gitMinimal} rev-parse --show-toplevel)"
             ${lib.getExe pkgs.nixfmt-tree}
             ${lib.getExe pkgs.prettier} --write '**/*.md'
+            ${lib.getExe pkgs.shfmt} -w .
             ${lib.getExe pkgs.just} --unstable --fmt
           '';
         };
