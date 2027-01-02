@@ -70,7 +70,7 @@ for fstype, dev in [("exfat", exfat), ("ntfs", ntfs)]:
     vm.run("umount /mnt")
 
 # These have no tools in the image, but NixOS may be on them.
-for fstype, dev in zip(others, rest):
+for fstype, dev in zip(others, rest, strict=True):
     vm.run(f"mount -t {fstype} {dev} /mnt && echo ok > /mnt/f && umount /mnt")
     vm.run(f"mount -t {fstype} {dev} /mnt && grep -qx ok /mnt/f && umount /mnt")
 

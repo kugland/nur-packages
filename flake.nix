@@ -48,6 +48,7 @@
             ${lib.getExe pkgs.nixfmt-tree}
             ${lib.getExe pkgs.prettier} --write '**/*.md'
             ${lib.getExe pkgs.shfmt} -w .
+            ${lib.getExe pkgs.ruff} format .
             ${lib.getExe pkgs.just} --unstable --fmt
           '';
         };

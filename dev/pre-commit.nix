@@ -8,6 +8,8 @@
       pre-commit.settings.hooks = {
         deadnix.enable = true;
         nixfmt.enable = true;
+        ruff.enable = true;
+        ruff-format.enable = true;
         prettier = {
           enable = true;
           # Same scope as the formatter in flake.nix.

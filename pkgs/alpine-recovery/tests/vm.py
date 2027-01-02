@@ -172,7 +172,6 @@ class VM:
 
 
 def blank_disk(size_mb):
-    f = tempfile.NamedTemporaryFile(suffix=".img", delete=False)
-    f.truncate(size_mb * 2**20)
-    f.close()
+    with tempfile.NamedTemporaryFile(suffix=".img", delete=False) as f:
+        f.truncate(size_mb * 2**20)
     return f.name
