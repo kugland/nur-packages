@@ -6,7 +6,8 @@ Keeps a recovery system on the ESP of x86_64 hosts that boot with
 [lanzaboote](https://github.com/nix-community/lanzaboote) or systemd-boot. It
 is Alpine Linux in a single file, listed after the NixOS generations in the
 boot menu. It runs from RAM, so it works when the NixOS disks do not. Anyone
-at the keyboard gets a root shell in it, without a password.
+at the keyboard gets a root shell in it, without a password. If the TPM
+unlocks the disks without a PIN, that can be enough to decrypt them.
 
 ## Usage
 
