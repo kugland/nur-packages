@@ -7,6 +7,20 @@
     {
       pre-commit.settings.hooks = {
         deadnix.enable = true;
+        nixfmt.enable = true;
+        prettier = {
+          enable = true;
+          # Same scope as the formatter in flake.nix.
+          files = "\\.md$";
+        };
+        shfmt = {
+          enable = true;
+          # shfmt ignores .editorconfig if it gets any formatting flags.
+          settings = {
+            language-dialect = null;
+            simplify = false;
+          };
+        };
         statix.enable = true;
       };
 
